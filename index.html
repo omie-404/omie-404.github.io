@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 // OMIE-404 — Soulbound Glitch Lab</title>
+  <meta name="description" content="404: Normal Developer Not Found. Enter the Soulbound Glitch Lab & Fractional Ownership Playground of omie-404." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,800;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-mode="normal">
+  <!-- CRT & Scanline Overlay -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- Top Telemetry Bar -->
+  <header class="telemetry-bar">
+    <div class="telemetry-left">
+      <span class="pulse-dot"></span>
+      <span class="mono">HTTP <strong>404</strong> // NORMAL_DEV_NOT_FOUND</span>
+      <span class="divider">|</span>
+      <span class="mono muted">NODE: <span id="gh-handle">omie-404</span></span>
+    </div>
+    <div class="telemetry-right">
+      <span class="mono badge-status" id="soul-lock-status">ERC-5192: LOCKED</span>
+      <div class="mode-switch" role="group" aria-label="Reality Mode">
+        <button class="mode-btn active" data-set-mode="normal" title="Standard Glitch Lab">STABLE</button>
+        <button class="mode-btn" data-set-mode="unhinged" title="Increase visual anomaly">UNHINGED</button>
+        <button class="mode-btn danger" data-set-mode="bsod" title="Trigger emergency kernel panic">404_PANIC</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="lab-shell">
+    <!-- Hero / Identity Anomaly -->
+    <section class="hero-panel card">
+      <div class="hero-grid">
+        <div class="hero-avatar-col">
+          <div class="avatar-frame">
+            <img id="gh-avatar" src="" alt="omie-404 avatar" class="avatar-img hidden" />
+            <pre id="ascii-avatar" class="ascii-avatar" aria-label="ASCII Glitch Avatar">
+   ╔══════════════╗
+   ║  4 0 4  _ _  ║
+   ║  ( o ) ( x ) ║
+   ║    \  ▽  /   ║
+   ║  [SOULBOUND] ║
+   ╚══════════════╝</pre>
+            <div class="avatar-tag mono">ID: #000404</div>
+          </div>
+          <div class="visitor-counter mono">
+            <span>SOULS BOUND HERE:</span>
+            <strong id="bound-souls-count">1</strong>
+          </div>
+        </div>
+
+        <div class="hero-info-col">
+          <div class="eyebrow mono">[ANOMALY REPORT // SECTOR 0x404]</div>
+          <h1 class="glitch-title" data-text="404: Normal Developer Not Found">
+            404: Normal Developer Not Found
+          </h1>
+          <p class="hero-bio" id="gh-bio">
+            You stumbled onto <strong>omie-404</strong>'s corner of the void—part personal profile, part interactive playground for <strong>Soulbound Tokens (SBTs)</strong> and <strong>Fractional Ownership</strong>. Nothing here is financial advice. Everything here is slightly cursed.
+          </p>
+
+          <div class="stat-pills mono">
+            <div class="pill">
+              <span class="pill-label">TRANSFERABILITY</span>
+              <span class="pill-val lime">FALSE (SOULBOUND)</span>
+            </div>
+            <div class="pill">
+              <span class="pill-label">FREE TIME FLOAT</span>
+              <span class="pill-val cyan">10,000 $OMIE</span>
+            </div>
+            <div class="pill">
+              <span class="pill-label">PUBLIC REPOS</span>
+              <span class="pill-val" id="gh-repos-count">--</span>
+            </div>
+            <div class="pill">
+              <span class="pill-label">CAFFEINE DEBT</span>
+              <span class="pill-val crimson" id="caffeine-ticker">404.00 mg</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="btn-mint-visitor">
+              ⚡ Mint Soulbound Visitor Badge
+            </button>
+            <a class="btn btn-ghost" href="https://github.com/omie-404" target="_blank" rel="noopener noreferrer">
+              ↗ Inspect GitHub (omie-404)
+            </a>
+            <button class="btn btn-ghost" id="btn-open-solidity">
+              { } View Starter Solidity
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 1: Fractional Ownership Simulator (full width) -->
+    <section class="card module-fractional">
+      <div class="card-header">
+        <div>
+          <span class="module-tag mono">MODULE 01 // VAULT + SBT GATE</span>
+          <h2>Fractionalize Omie's Attention</h2>
+        </div>
+        <button class="learn-toggle mono" data-explain="fractional" aria-expanded="false">? HOW FRACTIONS WORK</button>
+      </div>
+
+      <div class="learn-drawer hidden" id="explain-fractional">
+        <p>
+          <strong>Fractional Ownership</strong> locks 1 whole asset (an NFT, real estate deed, or here—Omie's weekend brainpower) inside a <strong>Vault contract</strong> and mints divisible shares (e.g., 10,000 <code>$OMIE</code> tokens).
+          Adding an <strong>SBT Gate</strong> ensures shares can <em>only</em> be held by verified badge holders!
+        </p>
+      </div>
+
+      <div class="vault-box">
+        <div class="vault-asset-row">
+          <div>
+            <div class="mono muted small">LOCKED UNDERLYING ASSET</div>
+            <div class="vault-asset-name">🧠 Omie_Weekend_Focus_v4.nft</div>
+          </div>
+          <div class="vault-supply mono">10,000 <span>$OMIE</span></div>
+        </div>
+
+        <!-- Cap Table Bar -->
+        <div class="cap-bar" id="cap-bar" aria-label="Ownership Distribution"></div>
+        <div class="cap-legend mono" id="cap-legend"></div>
+
+        <!-- SBT Gate Toggle -->
+        <div class="gate-control">
+          <label class="switch-row">
+            <input type="checkbox" id="toggle-sbt-gate" checked />
+            <span class="switch-ui"></span>
+            <span class="mono">
+              <strong>SBT Transfer Gate:</strong>
+              <span id="gate-status-text" class="lime">ACTIVE (Requires Visitor SBT)</span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Interactive Fractional Actions -->
+        <div class="fraction-controls">
+          <div class="slider-wrap">
+            <label for="share-slider" class="mono small">
+              CLAIM SHARES: <strong id="slider-val">250</strong> $OMIE (<span id="slider-pct">2.50%</span>)
+            </label>
+            <input type="range" id="share-slider" min="50" max="1500" step="50" value="250" />
+          </div>
+          <div class="fraction-btns">
+            <button class="btn btn-cyan" id="btn-claim-shares">Acquire Shares</button>
+            <button class="btn btn-ghost" id="btn-claim-yield">Claim Pro-Rata Output</button>
+            <button class="btn btn-danger-outline" id="btn-reset-vault">Reset Sim</button>
+          </div>
+        </div>
+
+        <div class="revert-console mono" id="fraction-console" aria-live="polite">
+          <span class="muted">// Vault ready. Your current stake: <strong id="your-shares-readout">0 $OMIE (0.00%)</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Row: Interactive Glitch Terminal + Found Artifacts (Repos/Projects) -->
+    <div class="lab-grid bottom-grid">
+      <!-- Interactive CLI -->
+      <section class="card module-cli">
+        <div class="card-header">
+          <div>
+            <span class="module-tag mono">MODULE 02 // INTERACTIVE SHELL</span>
+            <h2>omie@404:~$ terminal</h2>
+          </div>
+          <span class="mono small muted">try: help, whoami, mint, fractions, 404</span>
+        </div>
+
+        <div class="cli-chips mono" aria-label="Quick commands">
+          <button class="chip" data-cmd="help">help</button>
+          <button class="chip" data-cmd="whoami">whoami</button>
+          <button class="chip" data-cmd="mint">mint</button>
+          <button class="chip" data-cmd="fractions">fractions</button>
+          <button class="chip" data-cmd="gate">gate</button>
+          <button class="chip" data-cmd="404">404</button>
+          <button class="chip" data-cmd="clear">clear</button>
+        </div>
+
+        <div class="cli-output mono" id="cli-output" tabindex="0"></div>
+
+        <form class="cli-input-row" id="cli-form" autocomplete="off">
+          <span class="cli-prompt mono">visitor@omie-404:~$</span>
+          <input type="text" id="cli-input" class="cli-input mono" placeholder="type a command and press Enter..." aria-label="Terminal command input" />
+        </form>
+      </section>
+
+      <!-- Repositories / Artifacts Found in the Void -->
+      <section class="card module-repos">
+        <div class="card-header">
+          <div>
+            <span class="module-tag mono">MODULE 03 // VOID ARTIFACTS</span>
+            <h2>Recovered Repositories</h2>
+          </div>
+          <span class="mono small muted" id="repo-source-tag">SYNCING GITHUB...</span>
+        </div>
+        <p class="module-sub">
+          Experiments, code fragments, and oddities pulled live from <code>github.com/omie-404</code>.
+        </p>
+        <div class="repo-list" id="repo-list">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+    </div>
+
+    <!-- Minted Soulbound Visitor Badge Card (Appears/Updates when minted) -->
+    <section class="card badge-showcase hidden" id="visitor-badge-section">
+      <div class="badge-showcase-inner">
+        <div class="badge-sigil" id="visitor-sigil" aria-hidden="true"></div>
+        <div class="badge-details">
+          <div class="mono lime small">✓ SOULBOUND VISITOR BADGE BOUND TO THIS BROWSER</div>
+          <h3 id="visitor-badge-title">SBT #404-0001 // Witness of the Void</h3>
+          <p class="muted" id="visitor-badge-meta">
+            Non-transferable proof that you visited omie-404's weird corner of the internet. Now you pass the SBT Gate in Module 01!
+          </p>
+        </div>
+        <button class="btn btn-ghost mono small" id="btn-burn-badge" title="Burn your local SBT">Burn SBT</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lab-footer mono">
+    <span>BUILT BY <strong>OMIE-404</strong> // ZERO FRAMEWORKS // 100% QUESTIONABLE DECISIONS</span>
+    <span>ERC-5192 + FRACTIONAL VAULT PLAYGROUND</span>
+  </footer>
+
+  <!-- Solidity Viewer Modal -->
+  <div class="modal-backdrop hidden" id="solidity-modal" role="dialog" aria-modal="true" aria-labelledby="solidity-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="mono small lime">contracts/Soulbound404AndFractions.sol</span>
+          <h3 id="solidity-modal-title">Starter Solidity Blueprint</h3>
+        </div>
+        <button class="btn btn-ghost mono" id="btn-close-solidity">✕ CLOSE</button>
+      </div>
+      <p class="modal-note">
+        Ready to paste into <strong>Remix IDE</strong> (<code>remix.ethereum.org</code>) to deploy your own real Soulbound Badge & SBT-Gated Fractional Vault on Sepolia testnet.
+      </p>
+      <pre class="code-viewer mono"><code id="solidity-code-preview">Loading contract...</code></pre>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="btn-copy-solidity">Copy Solidity Code</button>
+        <span class="mono small muted" id="copy-feedback"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 404 Panic BSOD Overlay -->
+  <div class="bsod-overlay hidden" id="bsod-overlay" role="alert">
+    <div class="bsod-box mono">
+      <div class="bsod-tag">OMIE_KERNEL_404</div>
+      <h2>:( Your browser encountered a developer who refuses to make a normal portfolio.</h2>
+      <p>
+        ERR_SOULBOUND_OVERFLOW: Attempted to normalize <code>omie-404</code>.<br />
+        Fractional brainpower allocated: 100% to weird side quests.<br />
+        Status: Recoverable. No actual servers were harmed.
+      </p>
+      <button class="btn btn-primary" id="btn-exit-bsod">REBOOT INTO LAB</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
